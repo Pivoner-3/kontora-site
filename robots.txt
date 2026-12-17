@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pivoner-3.github.io/kontora-site/sitemap.xml

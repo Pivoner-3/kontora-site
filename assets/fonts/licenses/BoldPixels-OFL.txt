@@ -1,0 +1,4 @@
+BoldPixels (BoldsPixels) by YukiPixels, (c) 2024-2025.
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+License: https://fontstruct.com/fontstructions/license/2724382/boldpixels
+Source: https://assetstore.unity.com/packages/2d/fonts/boldpixels-font-332078
