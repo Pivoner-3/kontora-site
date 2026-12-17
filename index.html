@@ -79,6 +79,9 @@
     <symbol id="icon-spark" viewBox="0 0 16 16">
       <path d="m8 1 1.6 5.4L15 8l-5.4 1.6L8 15l-1.6-5.4L1 8l5.4-1.6L8 1Z" fill="currentColor"/>
     </symbol>
+    <symbol id="icon-flip" viewBox="0 0 16 16">
+      <path d="M2.5 5.5h9M9.2 3.2 11.5 5.5 9.2 7.8M13.5 10.5h-9M6.8 8.2 4.5 10.5l2.3 2.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+    </symbol>
     <symbol id="icon-sword" viewBox="0 0 24 24">
       <path d="M11 2h2v9h4v2h-4v4h2v2H9v-2h2v-4H7v-2h4V2Z" fill="currentColor"/>
     </symbol>
@@ -287,13 +290,25 @@
         <div class="roster reveal" id="heroes" aria-labelledby="roster-title">
           <div class="roster__art">
             <div class="roster__frame">
-              <img class="roster__image" id="hero-art" src="assets/img/svaron.png" alt="Сварон — арт героя из The Return of Souls" width="408" height="807">
-              <div class="roster__placeholder" id="hero-placeholder" hidden>
-                <span class="roster__glyph" aria-hidden="true">?</span>
-                <span class="roster__placeholder-text">Портрет в работе</span>
-              </div>
+              <button class="hero-card" id="hero-card" type="button" aria-label="Показать портрет Сварона" title="Перевернуть карточку">
+                <span class="hero-card__inner" id="hero-card-inner">
+                  <span class="hero-card__face hero-card__face--front">
+                    <img class="roster__image roster__image--pixel" id="hero-art" src="assets/img/svaron.png" alt="Сварон — пиксельный спрайт героя из The Return of Souls">
+                    <span class="roster__placeholder" id="hero-placeholder" hidden>
+                      <span class="roster__glyph" aria-hidden="true">?</span>
+                      <span class="roster__placeholder-text">Портрет в работе</span>
+                    </span>
+                  </span>
+                  <span class="hero-card__face hero-card__face--back" aria-hidden="true">
+                    <img class="roster__image" id="hero-art-alt" src="assets/img/svaron-portrait.png" alt="">
+                  </span>
+                </span>
+                <span class="hero-card__flip" id="hero-flip-hint" aria-hidden="true">
+                  <svg class="icon"><use href="#icon-flip"></use></svg>
+                </span>
+              </button>
             </div>
-            <span class="roster__art-caption" id="hero-art-caption">Арт героя</span>
+            <span class="roster__art-caption" id="hero-art-caption">Пиксельный спрайт</span>
           </div>
 
           <div class="roster__info">
@@ -315,7 +330,7 @@
             </div>
 
             <p class="roster__note" id="hero-note">
-              Портреты Сварона и Гаера готовы. Крейн и Иванис пока ждут своего художника.
+              Нажми на карточку Сварона или Гаера, чтобы перевернуть её. Крейн пока только в пикселях, Иванис ждёт художника.
             </p>
           </div>
         </div>

@@ -139,8 +139,10 @@
         "Молодой мечник, бывший солдат Бургунда. Справедливый и благородный рыцарь.",
       stats: { "Сила": 8, "Ловкость": 6, "Интеллект": 4, "Выносливость": 7 },
       image: "assets/img/svaron.png",
-      alt: "Сварон — арт героя из The Return of Souls",
-      caption: "Арт героя",
+      alt: "Сварон — пиксельный спрайт героя из The Return of Souls",
+      caption: "Пиксельный спрайт",
+      portrait: "assets/img/svaron-portrait.png",
+      portraitAlt: "Сварон — портрет героя из The Return of Souls",
       placeholder: false
     },
     gaer: {
@@ -150,8 +152,10 @@
         "Искусный убийца и вор из клана ассасинов. Циничный, но верный товарищ.",
       stats: { "Сила": 5, "Ловкость": 9, "Интеллект": 3, "Выносливость": 6 },
       image: "assets/img/gaer.png",
-      alt: "Гаер — арт героя из The Return of Souls",
-      caption: "Арт героя",
+      alt: "Гаер — пиксельный спрайт героя из The Return of Souls",
+      caption: "Пиксельный спрайт",
+      portrait: "assets/img/gaer-portrait.png",
+      portraitAlt: "Гаер — портрет героя из The Return of Souls",
       placeholder: false
     },
     krein: {
@@ -163,6 +167,8 @@
       image: "assets/img/krein-sprite.png",
       alt: "Крейн — пиксельный спрайт героя из The Return of Souls",
       caption: "Пиксельный спрайт",
+      portrait: "",
+      portraitAlt: "",
       placeholder: false
     },
     ivanis: {
@@ -174,17 +180,20 @@
       image: "",
       alt: "Портрет Иваниса ещё в работе",
       caption: "Портрет в работе",
+      portrait: "",
+      portraitAlt: "",
       placeholder: true
     }
   };
 
   // Warm the cache so switching heroes feels instant.
   Object.keys(HEROES).forEach(function (key) {
-    const source = HEROES[key].image;
-    if (source) {
-      const preload = new Image();
-      preload.src = source;
-    }
+    [HEROES[key].image, HEROES[key].portrait].forEach(function (source) {
+      if (source) {
+        const preload = new Image();
+        preload.src = source;
+      }
+    });
   });
 
   const rosterTabs = Array.prototype.slice.call(document.querySelectorAll(".hero-tab"));
@@ -197,6 +206,11 @@
   const heroDesc = document.getElementById("hero-desc");
   const heroStats = document.getElementById("hero-stats");
   const rosterFrame = document.querySelector(".roster__frame");
+  const heroCard = document.getElementById("hero-card");
+  const heroArtAlt = document.getElementById("hero-art-alt");
+  const heroFlipHint = document.getElementById("hero-flip-hint");
+  let currentHeroKey = "svaron";
+  let heroFlipped = false;
 
   function pulse(el) {
     if (!el) return;
@@ -226,9 +240,56 @@
       .join("");
   }
 
+  function resetFlipInstant() {
+    heroFlipped = false;
+    if (!heroCard) return;
+    const inner = heroCard.querySelector(".hero-card__inner");
+    if (inner) {
+      inner.style.transition = "none";
+      heroCard.classList.remove("is-flipped");
+      void inner.offsetWidth;
+      inner.style.transition = "";
+    } else {
+      heroCard.classList.remove("is-flipped");
+    }
+  }
+
+  function updateFlipUi(hero) {
+    if (!heroCard) return;
+    const canFlip = Boolean(hero.portrait) && !hero.placeholder;
+    heroCard.disabled = !canFlip;
+    heroCard.classList.toggle("is-flipped", heroFlipped);
+    heroCard.title = canFlip ? "Перевернуть карточку" : "";
+    if (heroFlipHint) heroFlipHint.hidden = !canFlip;
+
+    if (canFlip) {
+      heroCard.setAttribute(
+        "aria-label",
+        heroFlipped
+          ? "Показать пиксельный спрайт героя " + hero.name
+          : "Показать портрет героя " + hero.name
+      );
+    } else if (hero.placeholder) {
+      heroCard.setAttribute("aria-label", "Портрет героя " + hero.name + " ещё в работе");
+    } else {
+      heroCard.setAttribute("aria-label", "Пиксельный спрайт героя " + hero.name);
+    }
+
+    if (heroArtCaption) {
+      heroArtCaption.textContent = hero.placeholder
+        ? "Портрет в работе"
+        : canFlip && heroFlipped
+          ? "Портрет"
+          : "Пиксельный спрайт";
+    }
+  }
+
   function selectHero(key) {
     const hero = HEROES[key];
     if (!hero) return;
+
+    currentHeroKey = key;
+    resetFlipInstant();
 
     rosterTabs.forEach(function (tab) {
       const active = tab.dataset.hero === key;
@@ -254,14 +315,35 @@
         heroArt.removeAttribute("height");
       }
     }
+    if (heroArtAlt) {
+      if (hero.portrait) {
+        heroArtAlt.hidden = false;
+        heroArtAlt.src = hero.portrait;
+        heroArtAlt.alt = hero.portraitAlt || "";
+      } else {
+        heroArtAlt.hidden = true;
+        heroArtAlt.removeAttribute("src");
+        heroArtAlt.alt = "";
+      }
+    }
     if (heroPlaceholder) heroPlaceholder.hidden = !hero.placeholder;
-    if (heroArtCaption) heroArtCaption.textContent = hero.caption;
+    updateFlipUi(hero);
 
     if (rosterPanel) {
       rosterPanel.setAttribute("aria-labelledby", "tab-" + key);
       pulse(rosterPanel);
     }
     pulse(rosterFrame);
+  }
+
+  if (heroCard) {
+    heroCard.addEventListener("click", function () {
+      const hero = HEROES[currentHeroKey];
+      if (!hero || !hero.portrait || hero.placeholder) return;
+      heroFlipped = !heroFlipped;
+      heroCard.classList.toggle("is-flipped", heroFlipped);
+      updateFlipUi(hero);
+    });
   }
 
   if (rosterTabs.length) {
