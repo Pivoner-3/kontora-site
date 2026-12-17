@@ -1035,6 +1035,13 @@ strong, b {
   letter-spacing: 0.02em;
 }
 
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+
 /* Game art */
 
 .game-art {
@@ -2412,6 +2419,10 @@ strong, b {
 
 .vision-follow .btn {
   margin-top: auto;
+}
+
+.vision-follow .text-link {
+  margin-top: 14px;
 }
 
 /* ==========================================================================

@@ -5,6 +5,7 @@
   "use strict";
 
   const root = document.documentElement;
+  const assetBase = root.dataset.assets || "assets/";
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hoverFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -138,10 +139,10 @@
       description:
         "Молодой мечник. Служил в армии, но после ранения оставил службу и стал авантюристом. Справедливый и благородный — из тех, кто не проходит мимо чужой беды.",
       stats: { "Сила": 8, "Ловкость": 6, "Интеллект": 4, "Выносливость": 7 },
-      image: "assets/img/svaron.png",
+      image: assetBase + "img/svaron.png",
       alt: "Сварон — пиксельный спрайт героя из The Return of Souls",
       caption: "Пиксельный спрайт",
-      portrait: "assets/img/svaron-portrait.png",
+      portrait: assetBase + "img/svaron-portrait.png",
       portraitAlt: "Сварон — портрет героя из The Return of Souls",
       placeholder: false
     },
@@ -151,10 +152,10 @@
       description:
         "Опытный убийца и вор из клана ассасинов. Знает цену деньгам и опасностям подземелий; в отряд влился ради легендарных артефактов.",
       stats: { "Сила": 5, "Ловкость": 9, "Интеллект": 3, "Выносливость": 6 },
-      image: "assets/img/gaer.png",
+      image: assetBase + "img/gaer.png",
       alt: "Гаер — пиксельный спрайт героя из The Return of Souls",
       caption: "Пиксельный спрайт",
-      portrait: "assets/img/gaer-portrait.png",
+      portrait: assetBase + "img/gaer-portrait.png",
       portraitAlt: "Гаер — портрет героя из The Return of Souls",
       placeholder: false
     },
@@ -164,7 +165,7 @@
       description:
         "Маг, выросший в религии, но отвергший жестокий культ. Ищет истину и способ противостоять ему.",
       stats: { "Сила": 4, "Ловкость": 5, "Интеллект": 9, "Выносливость": 5 },
-      image: "assets/img/krein-sprite.png",
+      image: assetBase + "img/krein-sprite.png",
       alt: "Крейн — пиксельный спрайт героя из The Return of Souls",
       caption: "Пиксельный спрайт",
       portrait: "",
@@ -186,15 +187,18 @@
     }
   };
 
-  // Warm the cache so switching heroes feels instant.
-  Object.keys(HEROES).forEach(function (key) {
-    [HEROES[key].image, HEROES[key].portrait].forEach(function (source) {
-      if (source) {
-        const preload = new Image();
-        preload.src = source;
-      }
+  // Warm the cache so switching heroes feels instant. Only on pages with the roster:
+  // otherwise subpages would request images they do not use.
+  if (document.querySelector(".hero-tab")) {
+    Object.keys(HEROES).forEach(function (key) {
+      [HEROES[key].image, HEROES[key].portrait].forEach(function (source) {
+        if (source) {
+          const preload = new Image();
+          preload.src = source;
+        }
+      });
     });
-  });
+  }
 
   const rosterTabs = Array.prototype.slice.call(document.querySelectorAll(".hero-tab"));
   const rosterPanel = document.getElementById("hero-panel");
